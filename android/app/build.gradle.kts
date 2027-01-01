@@ -39,7 +39,7 @@ android {
     defaultConfig {
         applicationId = "com.example.camera_parent"
         minSdk = flutter.minSdkVersion
-        targetSdk = flutter.targetSdkVersion
+        targetSdk = 33
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
