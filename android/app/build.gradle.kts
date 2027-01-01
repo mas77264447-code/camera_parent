@@ -25,6 +25,12 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    // ✅ إصلاح AGP 9: تفعيل resValues (كانت مفعّلة تلقائياً في AGP 8)
+    // بدونها يرفض AGP 9 النكهات التي تحتوي resValue()
+    buildFeatures {
+        resValues = true
+    }
+
     signingConfigs {
         create("release") {
             if (keystorePropertiesFile.exists()) {
@@ -39,6 +45,7 @@ android {
     defaultConfig {
         applicationId = "com.example.camera_parent"
         minSdk = flutter.minSdkVersion
+        // targetSdk=33 للإبقاء على عمل الكاميرا في الخلفية على Android 14+
         targetSdk = 33
         versionCode = flutter.versionCode
         versionName = flutter.versionName
